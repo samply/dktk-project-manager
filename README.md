@@ -313,6 +313,7 @@ This instance uses `compact`.
 | `FRONTEND_VARIABLES_PHASE_LABEL` | Label of the request's phase in that card; default "Phase" |
 | `FRONTEND_VARIABLES_SITES_PANEL_TITLE` | Title of the card with the progress of the sites; default "Status" |
 | `FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT` | Button that ends the central approval and starts the site approval; default "Start " + the name of that phase |
+| `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES` | Comma-separated project roles that see the phase steps beside the Status tab (e.g. `PROJECT_MANAGER_ADMIN,CREATOR`); default (absent or no valid role) `PROJECT_MANAGER_ADMIN` |
 
 | Value | Value columns (header included) |
 |---|---|

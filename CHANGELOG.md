@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Phase steps beside the Status tab for only the project manager admin, as before: `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES`;
+  needs a UI with this variable
 - Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
   REVIEW), "Central approval", "Site approval" (internally LOCAL_APPROVAL):
   `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>`; needs a UI with renamable texts
