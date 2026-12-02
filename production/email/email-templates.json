@@ -234,7 +234,7 @@
       }
     },
     "LOCAL_APPROVAL_STARTED": {
-      "subject": "Local Approval for Data Request <project-code/>",
+      "subject": "Site Approval for Data Request <project-code/>",
       "attachment_files": ["FORM"],
       "files": {
         "BRIDGEHEAD_APPROVAL_CONTACT": "approval-contact-local-approval-started.html",
@@ -243,20 +243,20 @@
       }
     },
     "NEW_LOCAL_APPROVAL": {
-      "subject": "Local Approval of <bridgehead/> for Data Request <project-code/>",
+      "subject": "Site Approval of <bridgehead/> for Data Request <project-code/>",
       "files": {
         "DEFAULT": "default-new-local-approval.html"
       }
     },
     "NEW_LOCAL_APPROVAL_FINAL": {
-      "subject": "Local Approval of <bridgehead/> for Data Request <project-code/>",
+      "subject": "Site Approval of <bridgehead/> for Data Request <project-code/>",
       "files": {
         "BRIDGEHEAD_ADMIN": "bridgehead-admin-new-local-approval-final.html",
         "DEFAULT": "default-new-local-approval-final.html"
       }
     },
     "PROJECT_BACK_TO_REVIEW": {
-      "subject": "Data Request <project-code/> Back in Review",
+      "subject": "Data Request <project-code/> Back in First Approval",
       "files": {
         "CREATOR": "creator-project-back-to-review.html",
         "PROJECT_MANAGER_ADMIN": "project-manager-admin-project-back-to-review.html"

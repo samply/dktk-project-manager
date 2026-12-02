@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
+  REVIEW), "Central approval", "Site approval" (internally LOCAL_APPROVAL):
+  `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>`; needs a UI with renamable texts
+- Texts of the Status tab set to today's texts (`GLANCE_PANEL_TITLE`, `PHASE_LABEL`, `SITES_PANEL_TITLE`); button
+  "Start site approval" (`START_LOCAL_APPROVAL_BUTTON_TEXT`)
 - Local development: the group `dev-central-committee` gives the central approval committee role
   (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` in `development/development.env`); needs a backend with the committee role
 - Messages of the new action "Request changes" (`REQUEST_CHANGES_IN_APPROVAL` in `production/action-messages.json`);
@@ -26,6 +31,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Site groups: `berlin-test` uses the group `berlin` (`BRIDGEHEADS_CONFIG_<ID>_GROUP`; needs a backend with site
   groups)
 ### Changed
+- Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of
+  "local approval" / "lokale Genehmigung", "first approval" / "Erstgenehmigung" instead of "review" / "Prüfung"
+  (subject "Back in First Approval"); unchanged: the bridgehead admins' "local approval" for development
+- The card of the central approval says that requesting changes sends the request back to the first approval, which
+  it has to pass again
 - Keycloak groups per site (serveros, to be merged together with this change; the user group is `researcher`, serveros
   `rename-teiler-user-to-researcher`):
   `/projects/dktk/sites/<group>/researcher` (bridgehead user, `BK_USER_GROUP_SUFFIX=/researcher`) and

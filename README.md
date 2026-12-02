@@ -308,6 +308,11 @@ This instance uses `compact`.
 |---|---|
 | `FRONTEND_VARIABLES_FEASIBILITY_TABLE_ALIGNMENT` | `standard`, `left` or `right`, see below |
 | `FRONTEND_VARIABLES_LOCAL_APPROVAL_REQUIRED` | `true`: every site needs its local approval - the request cannot skip it, a missing one is red, the site cannot send the query without it (only in the UI); otherwise a missing local approval is "not provided" |
+| `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>` | Name of a phase shown to the users, everywhere in the UI (stepper, dashboard, status, buttons); here `REVIEW` = "First approval", `CENTRAL_APPROVAL` = "Central approval", `LOCAL_APPROVAL` = "Site approval" (the same in every deployment); default: the internal name in sentence case |
+| `FRONTEND_VARIABLES_GLANCE_PANEL_TITLE` | Title of the request's card in the Status tab; default "At a Glance" |
+| `FRONTEND_VARIABLES_PHASE_LABEL` | Label of the request's phase in that card; default "Phase" |
+| `FRONTEND_VARIABLES_SITES_PANEL_TITLE` | Title of the card with the progress of the sites; default "Status" |
+| `FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT` | Button that ends the central approval and starts the site approval; default "Start " + the name of that phase |
 
 | Value | Value columns (header included) |
 |---|---|
