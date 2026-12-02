@@ -23,6 +23,18 @@ setdefault FRONTEND_VARIABLES_FEASIBILITY_TABLE_ALIGNMENT "standard"
 # Local approval of each site mandatory (true: the request cannot skip it, the site sends the query only with it;
 # UI only) or not (false: a missing one is "not provided"). Not mandatory for now.
 setdefault FRONTEND_VARIABLES_LOCAL_APPROVAL_REQUIRED "false"
+# Names of the phases shown to the users (UI; internally REVIEW, CENTRAL_APPROVAL, LOCAL_APPROVAL),
+# the same in every deployment. PROJECT_STATE_LABEL_<STATE> works for any state.
+setdefault FRONTEND_VARIABLES_PROJECT_STATE_LABEL_REVIEW "First approval"
+setdefault FRONTEND_VARIABLES_PROJECT_STATE_LABEL_CENTRAL_APPROVAL "Central approval"
+setdefault FRONTEND_VARIABLES_PROJECT_STATE_LABEL_LOCAL_APPROVAL "Site approval"
+# Texts of the Status tab: the request's card and its phase, the card with the sites, and the button that
+# ends the central approval.
+setdefault FRONTEND_VARIABLES_GLANCE_PANEL_TITLE "At a Glance"
+setdefault FRONTEND_VARIABLES_PHASE_LABEL "Phase"
+setdefault FRONTEND_VARIABLES_SITES_PANEL_TITLE "Status"
+setdefault FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT "Start site approval"
+setdefault FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES "PROJECT_MANAGER_ADMIN"
 setdefault FRONTEND_VARIABLES_CREATE_REQUEST_ORGANISATION_ROLES "PROJECT_MANAGER_ADMIN"
 setdefault FRONTEND_VARIABLES_CREATE_REQUEST_DEFAULT_QUERY_FORMAT "AST_DATA"
 # Lines shown for a normal form-field description before the UI offers "Show more".
