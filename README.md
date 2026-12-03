@@ -277,6 +277,16 @@ while filling in the draft:
 
 This instance uses `airy`.
 
+## Missing-fields notice
+
+In the draft's Summary step, a notice at the top lists the steps that still miss mandatory fields. Its colour:
+
+| Variable | Content |
+|---|---|
+| `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR` | `yellow` (default, also for any other value), `blue` (Dresden blue of the DKTK colour codes) or `red` (München red) |
+
+This instance uses `blue` (preferred by DKTK; still open for discussion among the stakeholders).
+
 ## Feasibility table
 
 The feasibility table in the request view has one row per site and one column per value of the feasibility answer.

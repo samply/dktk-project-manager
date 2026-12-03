@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Colour of the missing-fields notice in the draft's Summary step: `blue` (preferred by DKTK):
+  `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR`; needs a UI with this variable
 - Phase steps beside the Status tab for only the project manager admin, as before: `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES`;
   needs a UI with this variable
 - Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
