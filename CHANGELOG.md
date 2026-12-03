@@ -6,6 +6,105 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+### Added
+- Colour of the missing-fields notice in the draft's Summary step: `blue` (preferred by DKTK):
+  `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR`; needs a UI with this variable
+- Phase steps beside the Status tab for only the project manager admin, as before: `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES`;
+  needs a UI with this variable
+- Phase names shown to the users, the same in every deployment (ops plan P69): "First approval" (internally
+  REVIEW), "Central approval", "Site approval" (internally LOCAL_APPROVAL):
+  `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>`; needs a UI with renamable texts
+- Texts of the Status tab set to today's texts (`GLANCE_PANEL_TITLE`, `PHASE_LABEL`, `SITES_PANEL_TITLE`); button
+  "Start site approval" (`START_LOCAL_APPROVAL_BUTTON_TEXT`)
+- Local development: the group `dev-central-committee` gives the central approval committee role
+  (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` in `development/development.env`); needs a backend with the committee role
+- Messages of the new action "Request changes" (`REQUEST_CHANGES_IN_APPROVAL` in `production/action-messages.json`);
+  `BACK_TO_REVIEW` removed with the action it belonged to
+- Email to the project manager admins when changes are requested (`PROJECT_BACK_TO_REVIEW`), with the message.
+  No central approval committee in DKTK: no committee group, texts or emails
+- Hot reload for local development (`development/development.env`, `SPRING_DEVTOOLS_*`): changes in
+  `production/` restart the backend started from the IDE; needs a backend with `spring-boot-devtools`
+- Release workflow: when a new version section of `CHANGELOG.md` reaches `main`, the tag `vX.Y.Z`, the GitHub
+  release (notes = that section) and the version images are created automatically
+- README: section "Roles" (Keycloak groups of each role)
+- `DEPLOYMENT_ENVIRONMENT` (`PROD` by default, `TEST` on test servers; any other value stops the start):
+  `setdefault <variable> <production default> [<test default>]` gives test servers their own defaults
+- Bridgeheads per server: `production/generate_bridgeheads.sh` lists one line per site,
+  `site|human-readable|production bridgehead|test bridgehead` (one line per bridgehead when a site has two in the
+  same environment); a server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT` (README
+  "Bridgeheads"). Contacts are listed per site
+- Site groups: `berlin-test` uses the group `berlin` (`BRIDGEHEADS_CONFIG_<ID>_GROUP`; needs a backend with site
+  groups)
+### Changed
+- Action messages and emails (en + de) use the new phase names: "site approval" / "Standortgenehmigung" instead of
+  "local approval" / "lokale Genehmigung", "first approval" / "Erstgenehmigung" instead of "review" / "Prüfung"
+  (subject "Back in First Approval"); unchanged: the bridgehead admins' "local approval" for development
+- The card of the central approval says that requesting changes sends the request back to the first approval, which
+  it has to pass again
+- Keycloak groups per site (serveros, to be merged together with this change; the user group is `researcher`, serveros
+  `rename-teiler-user-to-researcher`):
+  `/projects/dktk/sites/<group>/researcher` (bridgehead user, `BK_USER_GROUP_SUFFIX=/researcher`) and
+  `/projects/dktk/sites/<group>/bridgehead-admin` (bridgehead admin) instead of `/projects/dktk/bridgeheads/<group>/user`
+  and `/admin` (the PSP group is now `psp-admin`), so that a site can also have groups that are not about a
+  bridgehead. Only servers that read Keycloak are affected; dktk-test still reads Authentik
+- The Beam ids of the bridgeheads (`focus.`, `beam-file.`, `token-manager.<id>.<broker>`) use `BROKER_ID` of the
+  server (serveros compose) instead of a fixed `broker.ccp-it.dktk.dkfz.de`, as in CCE: the broker is configured in
+  one place. A server must set `BROKER_ID` (dktk-test does)
+- Test researchers: `RESEARCHER_GROUPS` test default `/apps/dktk-test-explorer` (Keycloak app renamed from
+  `dktk-dev-explorer`, serveros `dktk-test-app-names`). No effect on dktk-test while it reads Authentik
+- Local development: the email texts in base64 (`EMAIL_CONTEXT_B64*`: signature, support contacts, request link)
+  are those of `production/email/templates/` again (they still named the CCP team), with a comment to keep them
+  in step
+- The applicant's "back in review" email shows the requested changes (the message of "Request changes") instead of
+  "the BioDataHub Team will contact you"
+- Keycloak groups of the bridgeheads (VerbIS realm, serveros `bridgehead-groups-dktk-cce`):
+  `/projects/dktk/bridgeheads/<group>/user` (bridgehead user, `BK_USER_GROUP_SUFFIX=/user`) and
+  `/projects/dktk/bridgeheads/<group>/admin` (bridgehead admin), instead of `/projects/dktk/sites/<group>` and
+  `/projects/dktk/sites/<group>/admin`. Needs a backend that gives the admin role to an admin group not matching the user
+  pattern (project-manager CHANGELOG, Fixed "Bridgehead admin groups ...")
+- Bridgeheads follow the Explorer (project-manager-ops `bridgeheads/dktk.md`): production berlin-test, bonn, dresden,
+  essen, frankfurt, freiburg, hamburg, hannover, luebeck, mainz, mannheim, marburg, muenchen-lmu, muenchen-tum, ulm,
+  wuerzburg; test the same without bonn and marburg, plus berlin, dktk-test, dktk-datashield-test and master.
+  dresden-test and tuebingen are commented out (no longer offered); essen-test, goettingen, luebeck-test added
+  commented out. Names of the Explorer: Berlin (OBDS) (berlin), Berlin (berlin-test), UKSH, München(LMU),
+  München(TUM), DKTK-Test, DKTK Datashield Test. berlin-test sends the collection `lens-berlin-test`: needs the
+  ccp-explorer release with that collection id
+- Contacts are exported only for the bridgeheads the server offers
+- Group defaults are Keycloak (VerbIS realm) paths, like in CCE: `PM_ADMIN_GROUPS=/projects/dktk/project-manager-admin`,
+  site admins `/projects/dktk/sites/<bridgehead id>/admin`, site users `/projects/dktk/sites/<bridgehead id>`,
+  `RESEARCHER_GROUPS` production `/apps/dktk-prod-explorer`, test `/apps/dktk-dev-explorer`. Needs the groups of the
+  serveros realm
+  model; a deployment still on Authentik must set the old group names explicitly
+- Explanation of "Accept request" in review: request changes in the project manager instead of contacting the
+  applicant directly; the German texts translate the English again (also the one for an archived request)
+- German action texts (`production/action-messages.json`) translate the English again: many explanations were
+  shortened or shared one text for different situations (script download, site authorization, final phase,
+  finishing, assigning users, results URL)
+- No central committee in DKTK: the Data Science Group is gone from the action texts (accept, archived request,
+  start develop / final phase) and from the emails "request accepted" (creator, bridgehead admins: no committee
+  meeting any more) and "new ethics vote"
+### Fixed
+- Emails to test accounts (`@test.dkfz.de`) go to the test SMTP server (`SPRING_MAIL_TEST_*`) by default
+  (`TEST_EMAIL_DOMAINS=test.dkfz.de`, like CCE). dktk-test did not set it, so they went to the DKFZ mail server and
+  bounced
+- Services: the inactive `funding` form is no longer listed in the services' forms
+  (`production/frontend/frontend-project-configs.json`). Inactive forms are not added to new requests, so no service
+  matched and a selected service appeared unselected after going back. `funding` stays in `formTitleOrder` for the
+  requests that already use it
+### Configuration
+- Production runs backend 1.1.0 (`backend-release` in the `Dockerfile`) and needs project-manager-ui 1.1.0 (`main`)
+- Group defaults are Keycloak (VerbIS realm) paths: site researchers `/projects/dktk/sites/<site>/researcher`, site
+  admins `/projects/dktk/sites/<site>/bridgehead-admin`, project manager admins `/projects/dktk/project-manager-admin`,
+  researchers `/apps/dktk-prod-explorer` (test: `/apps/dktk-test-explorer`). The group entries above describe the
+  steps on the way; these are the values of this release. A server that still reads Authentik must set the old
+  names itself (`BK_*_GROUP_*`, `RESEARCHER_GROUPS`, `PM_ADMIN_GROUPS`; an empty `BK_USER_GROUP_SUFFIX` counts as
+  unset, so set it with `SPRING_APPLICATION_JSON`)
+- Every server must now set `BROKER_ID` (e.g. `broker.ccp-it.dktk.dkfz.de`); without it the Beam ids of the
+  bridgeheads are wrong. Test servers set `DEPLOYMENT_ENVIRONMENT=TEST`
+- DKTK servers on the migration day 2026-12-07: serveros `dktk-project-managers-keycloak` (the three VMs) and
+  central-datashield-docker `feat/keycloak` (the old production server: Keycloak and `BROKER_ID`)
+
 ## [1.0.1] - 2026-11-21
 ### Security
 - Backend `samply/project-manager:1.0.1`: the same backend, rebuilt on the patched JDK 25.0.5.1+2 (Java4Shell,

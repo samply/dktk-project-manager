@@ -1,10 +1,26 @@
 #!/bin/sh
 
+# PROD (default) or TEST: test servers set DEPLOYMENT_ENVIRONMENT=TEST and get the test defaults below.
+DEPLOYMENT_ENVIRONMENT="${DEPLOYMENT_ENVIRONMENT:-PROD}"
+case "$DEPLOYMENT_ENVIRONMENT" in
+  PROD|TEST) ;;
+  *) echo "DEPLOYMENT_ENVIRONMENT must be PROD or TEST, not '$DEPLOYMENT_ENVIRONMENT'" >&2; exit 1 ;;
+esac
+# Exported for generate_bridgeheads.sh (bridgeheads per environment).
+export DEPLOYMENT_ENVIRONMENT
+
 # Every default below is applied with setdefault, so values supplied through
 # the container environment can override image defaults.
+# Usage: setdefault <variable> <production default> [<test default>]
+# Without a test default, test servers get the production default.
 setdefault() {
   eval "[ -n \"\${$1:-}\" ]" && return 0
-  eval "export $1=\"\$2\""
+  if [ "$DEPLOYMENT_ENVIRONMENT" = "TEST" ] && [ $# -ge 3 ]; then
+    setdefault_value="$3"
+  else
+    setdefault_value="$2"
+  fi
+  eval "export $1=\"\$setdefault_value\""
 }
 
 # Export environment variables with base64-encoded content
@@ -12,6 +28,8 @@ setdefault EMAIL_CONTEXT_B64SUPPORTMINUSINFO "$(base64 -w 0 /app/email/templates
 setdefault EMAIL_CONTEXT_B64TEAMMINUSSIGNATURE "$(base64 -w 0 /app/email/templates/team-signature.html)"
 setdefault EMAIL_CONTEXT_B64PROJECTMINUSVIEWMINUSLINK "$(base64 -w 0 /app/email/templates/project-view-link.html)"
 setdefault EMAIL_CONTEXT_B64RESEARCHMINUSENVIRONMENTMINUSLINK "$(base64 -w 0 /app/email/templates/research-environment-link.html)"
+
+setdefault TEST_EMAIL_DOMAINS "test.dkfz.de"
 
 
 # Export other environment variables:
@@ -42,15 +60,19 @@ setdefault PROJECT_ID_TEMPLATE "REQ-{{YEAR}}-{{SEQUENCE:4}}"
 setdefault EXPORTER_QUERY_LABEL_TEMPLATE "[{{PROJECT_CODE}}] {{QUERY_LABEL}}"
 
 # export BEAM_API_KEY="App1Secret" #################################### <= Please configure me
-# export BEAM_PROJECT_MANAGER_ID="project-manager.proxy.broker.ccp-it.dktk.dkfz.de" #################################### <= Please configure me
+# BEAM_PROJECT_MANAGER_ID (<app>.<proxy>.<broker>) and BROKER_ID: set by the server (serveros compose), not here.
 # export BEAM_URL="http://beam-proxy:8081" #################################### <= Please configure me
 
-setdefault BK_ADMIN_GROUP_PREFIX "DKTK_CCP_"
-setdefault BK_ADMIN_GROUP_SUFFIX "_Verwalter"
-setdefault BK_USER_GROUP_PREFIX "DKTK_CCP_"
-setdefault BK_USER_GROUP_SUFFIX ""
+# Groups are Keycloak (VerbIS realm) paths as Keycloak shows them; the backend ignores the leading slash.
+# The same groups serve test and production. Bridgehead users: /projects/dktk/sites/<group>/researcher, admins:
+# /projects/dktk/sites/<group>/bridgehead-admin (<group>: BRIDGEHEADS_CONFIG_<ID>_GROUP, default the bridgehead id).
+setdefault BK_ADMIN_GROUP_PREFIX "/projects/dktk/sites/"
+setdefault BK_ADMIN_GROUP_SUFFIX "/bridgehead-admin"
+setdefault BK_USER_GROUP_PREFIX "/projects/dktk/sites/"
+setdefault BK_USER_GROUP_SUFFIX "/researcher"
 # Comma-separated groups allowed to create requests without bridgehead membership.
-setdefault RESEARCHER_GROUPS "app-ccp-explorer-intern,app-ccp-explorer-public"
+# Everyone who can use the Explorer of the server: production dktk-prod-explorer, test dktk-test-explorer.
+setdefault RESEARCHER_GROUPS "/apps/dktk-prod-explorer" "/apps/dktk-test-explorer"
 
 setdefault CHECK_EXPIRED_ACTIVE_PROJECTS_CRON_EXPRESSION "30 * * * * *"
 
@@ -75,7 +97,8 @@ setdefault JWT_GROUPS_CLAIM "groups"
 # export OIDC_CLIENT_SECRET="XXXX" #################################### <= Please configure me
 # export OIDC_URL="XXX" #################################### <= Please configure me
 
-setdefault PM_ADMIN_GROUPS "admin-ccp-office"
+# Keycloak group path (see the site groups above).
+setdefault PM_ADMIN_GROUPS "/projects/dktk/project-manager-admin"
 setdefault PROJECT_DOCUMENTS_DIRECTORY "/app/documents"
 
 setdefault PROJECT_MANAGER_EMAIL_FROM "noreply-verbis@dkfz-heidelberg.de"

@@ -115,6 +115,71 @@ services:
 Every other setting has a default in `production/entrypoint.sh` and can be overridden with an environment variable.
 What a deployment must set: `docs/minimal-configuration.md` in project-manager.
 
+`DEPLOYMENT_ENVIRONMENT` is `PROD` (default) or `TEST`; test servers set `TEST`. A default can differ between the two:
+`setdefault <variable> <production default> [<test default>]` (without a test default both get the production one).
+
+## Variables the server must set
+
+This configuration has no default for the variables below; the server sets them (VerbIS servers: serveros, the
+compose file of the VM, with the secrets from OpenBao). Everything else has a default in `production/entrypoint.sh`
+(e.g. `EXPLORER_URL`).
+
+| Variable | Secret | What |
+|---|---|---|
+| `DEPLOYMENT_ENVIRONMENT` | no | test servers: `TEST` (default `PROD`); chooses test defaults and the bridgeheads |
+| `FRONTEND_BASEURL`, `BACKEND_BASEURL` | no | public URLs of the UI and of the API (links in emails, redirects) |
+| `SERVER_SERVLET_CONTEXT_PATH` | no | path of the API, e.g. `/api` |
+| `SERVER_FORWARD_HEADERS_STRATEGY` | no | `framework` behind a reverse proxy (HTTPS redirects to the login server) |
+| `PROJECT_MANAGER_DB_URL`, `PROJECT_MANAGER_DB_USER` | no | PostgreSQL database |
+| `PROJECT_MANAGER_DB_PASSWORD` | yes | password of the database |
+| `DB_ENCRYPTION_PRIVATE_KEY_IN_BASE64` | yes | AES key of the encrypted columns; never change it once data exists |
+| `OIDC_URL`, `OIDC_CLIENT_ID` | no | issuer and confidential client of the API at the login server |
+| `OIDC_CLIENT_SECRET` | yes | secret of that client |
+| `BEAM_URL` | no | the Beam proxy of the server, e.g. `http://beam-proxy:8081` |
+| `BEAM_API_KEY` | yes | the key of the project manager's app in that proxy (`APP_<app>_KEY` of the proxy) |
+| `BEAM_PROJECT_MANAGER_ID` | no | the app: `<app>.<proxy name>.<broker id>`; `<app>` as in `APP_<app>_KEY` |
+| `BROKER_ID` | no | the broker of the proxy; builds the Beam ids of the bridgeheads (`focus.<id>.<broker id>`, ...) |
+| `SPRING_MAIL_TEST_HOST`, `SPRING_MAIL_TEST_PORT` | no | test servers only: SMTP server that receives the emails (e.g. Mailpit) |
+
+The UI (`project-manager-ui`) has its own variables (`VUE_APP_*`, see the compose example above).
+
+## Roles
+
+Login goes through Keycloak (VerbIS realm, `login.verbis.dkfz.de/realms/verbis`); the accounts and groups are managed
+in the account portal (mcauth). The defaults in `production/entrypoint.sh` map these groups to the roles, the same
+for the test server and production:
+
+| Role | Keycloak group |
+|---|---|
+| Project manager admin | `/projects/dktk/project-manager-admin` |
+| Bridgehead admin | `/projects/dktk/sites/<group>/bridgehead-admin` |
+| Bridgehead user (site researcher) | `/projects/dktk/sites/<group>/researcher` |
+| Researcher | production: `/apps/dktk-prod-explorer`; test (`DEPLOYMENT_ENVIRONMENT=TEST`): `/apps/dktk-test-explorer` |
+| Central approval committee | none: DKTK has no committee (`CENTRAL_APPROVAL_COMMITTEE_GROUPS` unset; only local development sets `dev-central-committee`) |
+
+Who may log in is decided by the Keycloak apps `dktk-prod-project-manager` (production) and `dktk-test-project-manager` (test server),
+defined in serveros (`vms/login`). Local development still logs in through Authentik and sets its own group names in
+`development/development.env` (flat names like `DKTK_CCP_<bridgehead id>` instead of paths).
+
+## Bridgeheads
+
+`production/generate_bridgeheads.sh` holds one line per DKTK site, `site|human-readable|production bridgehead|test
+bridgehead`:
+
+- **site**: the site in Keycloak (`/projects/dktk/sites/<site>/researcher`, `/bridgehead-admin`),
+  shared by the site's bridgeheads (`BRIDGEHEADS_CONFIG_<ID>_GROUP`; needs a backend with site groups,
+  project-manager `docs/bridgeheads.md`).
+- **human-readable**: the display name of the Explorer (the Explorer has preference).
+- **production / test bridgehead**: the `SITE_ID` of the site's bridgehead in that environment (empty = none); its
+  Explorer collection id is `lens-<bridgehead id>`. A server offers the bridgeheads of its `DEPLOYMENT_ENVIRONMENT`.
+  A site with two bridgeheads in the same environment has one line per bridgehead.
+- Commented rows: bridgeheads not offered at the moment.
+
+Example: Berlin has two lines, `berlin|Berlin (OBDS)||berlin` and `berlin|Berlin|berlin-test|berlin-test`:
+production offers `berlin-test`, the test server both; both use the Keycloak site `berlin`.
+Contacts are listed per site and go to every bridgehead of the site that the server offers. The list per bridgehead
+and the reasons: project-manager-ops `bridgeheads/dktk.md`.
+
 ## Optional modules
 
 The backend switches parts of its functionality on and off with `ENABLE_*` variables. A disabled module needs none of
@@ -212,6 +277,16 @@ while filling in the draft:
 
 This instance uses `airy`.
 
+## Missing-fields notice
+
+In the draft's Summary step, a notice at the top lists the steps that still miss mandatory fields. Its colour:
+
+| Variable | Content |
+|---|---|
+| `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR` | `yellow` (default, also for any other value), `blue` (Dresden blue of the DKTK colour codes) or `red` (München red) |
+
+This instance uses `blue` (preferred by DKTK; still open for discussion among the stakeholders).
+
 ## Feasibility table
 
 The feasibility table in the request view has one row per site and one column per value of the feasibility answer.
@@ -243,6 +318,12 @@ This instance uses `compact`.
 |---|---|
 | `FRONTEND_VARIABLES_FEASIBILITY_TABLE_ALIGNMENT` | `standard`, `left` or `right`, see below |
 | `FRONTEND_VARIABLES_LOCAL_APPROVAL_REQUIRED` | `true`: every site needs its local approval - the request cannot skip it, a missing one is red, the site cannot send the query without it (only in the UI); otherwise a missing local approval is "not provided" |
+| `FRONTEND_VARIABLES_PROJECT_STATE_LABEL_<STATE>` | Name of a phase shown to the users, everywhere in the UI (stepper, dashboard, status, buttons); here `REVIEW` = "First approval", `CENTRAL_APPROVAL` = "Central approval", `LOCAL_APPROVAL` = "Site approval" (the same in every deployment); default: the internal name in sentence case |
+| `FRONTEND_VARIABLES_GLANCE_PANEL_TITLE` | Title of the request's card in the Status tab; default "At a Glance" |
+| `FRONTEND_VARIABLES_PHASE_LABEL` | Label of the request's phase in that card; default "Phase" |
+| `FRONTEND_VARIABLES_SITES_PANEL_TITLE` | Title of the card with the progress of the sites; default "Status" |
+| `FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT` | Button that ends the central approval and starts the site approval; default "Start " + the name of that phase |
+| `FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES` | Comma-separated project roles that see the phase steps beside the Status tab (e.g. `PROJECT_MANAGER_ADMIN,CREATOR`); default (absent or no valid role) `PROJECT_MANAGER_ADMIN` |
 
 | Value | Value columns (header included) |
 |---|---|
