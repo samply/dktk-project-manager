@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-03
 ### Added
 - Colour of the missing-fields notice in the draft's Summary step: `blue` (preferred by DKTK):
   `FRONTEND_VARIABLES_MISSING_FIELDS_NOTICE_COLOR`; needs a UI with this variable
@@ -90,6 +92,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   (`production/frontend/frontend-project-configs.json`). Inactive forms are not added to new requests, so no service
   matched and a selected service appeared unselected after going back. `funding` stays in `formTitleOrder` for the
   requests that already use it
+### Configuration
+- Production runs backend 1.1.0 (`backend-release` in the `Dockerfile`) and needs project-manager-ui 1.1.0 (`main`)
+- Group defaults are Keycloak (VerbIS realm) paths: site researchers `/projects/dktk/sites/<site>/researcher`, site
+  admins `/projects/dktk/sites/<site>/bridgehead-admin`, project manager admins `/projects/dktk/project-manager-admin`,
+  researchers `/apps/dktk-prod-explorer` (test: `/apps/dktk-test-explorer`). The group entries above describe the
+  steps on the way; these are the values of this release. A server that still reads Authentik must set the old
+  names itself (`BK_*_GROUP_*`, `RESEARCHER_GROUPS`, `PM_ADMIN_GROUPS`; an empty `BK_USER_GROUP_SUFFIX` counts as
+  unset, so set it with `SPRING_APPLICATION_JSON`)
+- Every server must now set `BROKER_ID` (e.g. `broker.ccp-it.dktk.dkfz.de`); without it the Beam ids of the
+  bridgeheads are wrong. Test servers set `DEPLOYMENT_ENVIRONMENT=TEST`
+- DKTK servers on the migration day 2026-12-07: serveros `dktk-project-managers-keycloak` (the three VMs) and
+  central-datashield-docker `feat/keycloak` (the old production server: Keycloak and `BROKER_ID`)
 
 ## [1.0.1] - 2026-11-21
 ### Security
