@@ -35,6 +35,9 @@ setdefault FRONTEND_VARIABLES_PHASE_LABEL "Phase"
 setdefault FRONTEND_VARIABLES_SITES_PANEL_TITLE "Status"
 setdefault FRONTEND_VARIABLES_START_LOCAL_APPROVAL_BUTTON_TEXT "Start site approval"
 setdefault FRONTEND_VARIABLES_PHASE_STEPPER_PROJECT_ROLES "PROJECT_MANAGER_ADMIN"
+# Texts of the Documents tab: the card with the PDF of the request and the card for any further document
+setdefault FRONTEND_VARIABLES_REQUEST_PDF_PANEL_TITLE "Request PDF"
+setdefault FRONTEND_VARIABLES_OTHER_DOCUMENTS_PANEL_TITLE "Documents"
 setdefault FRONTEND_VARIABLES_CREATE_REQUEST_ORGANISATION_ROLES "PROJECT_MANAGER_ADMIN"
 setdefault FRONTEND_VARIABLES_CREATE_REQUEST_DEFAULT_QUERY_FORMAT "AST_DATA"
 # Lines shown for a normal form-field description before the UI offers "Show more".
