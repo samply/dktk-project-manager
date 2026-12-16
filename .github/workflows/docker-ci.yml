@@ -2,7 +2,7 @@ name: Docker CI
 
 # Images on Docker Hub (samply/dktk-project-manager):
 #   main    -> :main     production, built on the backend release named in the Dockerfile; built on every merge
-#                        into main (a new backend release arrives as a Dependabot PR, see .github/dependabot.yml)
+#                        into main (a new backend release arrives from samply/dependency-bump)
 #   vX.Y.Z  -> :X.Y.Z, :X.Y, :X, :latest  a release of this configuration (tag on main): what production ran, for
 #                        audits and rollback
 #   develop -> :develop  test system, built on samply/project-manager:develop; built on every merge into develop
