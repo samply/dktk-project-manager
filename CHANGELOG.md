@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Added
+- Texts of the Documents tab set to today's texts (ops plan P72): "Request PDF" (`REQUEST_PDF_PANEL_TITLE`, the new
+  card with the PDF of the request) and "Documents" (`OTHER_DOCUMENTS_PANEL_TITLE`); needs a UI with these variables
 
 ## [1.1.0] - 2026-12-03
 ### Added
