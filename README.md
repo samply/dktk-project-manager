@@ -46,10 +46,11 @@ Components:
 ### How a backend release reaches production
 
 1. A new backend version is released (for example `1.1.0`): Docker Hub gets `samply/project-manager:1.1.0`.
-2. Within a day, Dependabot (`.github/dependabot.yml`) opens a pull request into `develop` that changes
-   `samply/project-manager:1.0.0` to `1.1.0` in the `Dockerfile`.
-3. The configuration the new version needs (the `Configuration` section of the backend's CHANGELOG) is added to that
-   pull request, which is then merged.
+2. Once the release is a day old, Renovate ([samply/dependency-bump](https://github.com/samply/dependency-bump),
+   `samply-renovate.json5`) changes `samply/project-manager:1.0.0` to `1.1.0` in the `Dockerfile` on `develop`, the
+   default branch: a patch as a commit, a minor or major as a pull request "Bump dependencies".
+3. The configuration the new version needs (the `Configuration` section of the backend's CHANGELOG) is added to
+   `develop` in its own pull request.
 4. A pull request `develop` → `main` is merged; this builds `samply/dktk-project-manager:main` on `1.1.0`.
 5. Production pulls it the next night.
 

@@ -2,7 +2,8 @@ name: Docker CI
 
 # Images on Docker Hub (samply/dktk-project-manager):
 #   main    -> :main     production, built on the backend release named in the Dockerfile; built on every merge
-#                        into main (a new backend release arrives from samply/dependency-bump)
+#                        into main (a new backend release arrives in develop from samply/dependency-bump, see the
+#                        Dockerfile)
 #   vX.Y.Z  -> :X.Y.Z, :X.Y, :X, :latest  a release of this configuration (tag on main): what production ran, for
 #                        audits and rollback
 #   develop -> :develop  test system, built on samply/project-manager:develop; built on every merge into develop
@@ -28,8 +29,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  # A schedule only runs on the default branch (main). This starts the same workflow for develop, so the test system
-  # gets the newest samply/project-manager:develop every night.
+  # A schedule only runs on the default branch (develop since 2026-12-16, main before). This starts the same workflow
+  # for develop, so the test system gets the newest samply/project-manager:develop every night.
   nightly-develop:
     if: github.event_name == 'schedule'
     runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","x64"]') || 'ubuntu-latest' }}
@@ -46,7 +47,8 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/docker-ci.yml/dispatches" \
             -d '{"ref":"develop"}'
 
-  # Not on the schedule itself: that run is on main, whose backend is a fixed release (nothing new to build).
+  # Not on the schedule itself: nightly-develop starts the build of develop; main's backend is a fixed release
+  # (nothing new to build at night).
   build:
     if: github.event_name != 'schedule'
     uses: samply/github-workflows/.github/workflows/docker-ci.yml@main

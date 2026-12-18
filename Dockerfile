@@ -12,10 +12,10 @@
 #      The CI (.github/workflows/docker-ci.yml) passes BACKEND=develop for the develop branch. Docker skips the
 #      stage that is not picked.
 #
-# Why not simply "FROM samply/project-manager:${VERSION}"? Dependabot (.github/dependabot.yml) can only update a
-# version written literally in a FROM line. When samply/project-manager publishes a new version, it opens a pull
-# request into develop that changes the version of "backend-release" below; production gets it with the next
-# develop -> main merge.
+# Why not simply "FROM samply/project-manager:${VERSION}"? Renovate (samply/dependency-bump, samply-renovate.json5)
+# can only update a version written literally in a FROM line. When samply/project-manager publishes a new version, it
+# changes the version of "backend-release" below on develop, the default branch (a patch as a commit, a minor or
+# major as a pull request); production gets it with the next develop -> main merge.
 
 ARG BACKEND=release
 
