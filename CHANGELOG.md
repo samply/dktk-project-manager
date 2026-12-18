@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - Texts of the Documents tab set to today's texts (ops plan P72): "Request PDF" (`REQUEST_PDF_PANEL_TITLE`, the new
   card with the PDF of the request) and "Documents" (`OTHER_DOCUMENTS_PANEL_TITLE`); needs a UI with these variables
+### Changed
+- Dependency updates by Renovate (samply/dependency-bump, `samply-renovate.json5`) instead of Dependabot; `develop` is
+  the default branch, so updates land there first (patch as a commit, minor and major as a pull request)
 
 ## [1.1.0] - 2026-12-03
 ### Added
