@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Site approval with a decision per site, accepted or rejected (CCE working group, wiki 74; ops plan P90): email
+  `LOCAL_APPROVAL_REJECTED` (`default-local-approval-rejected.html`), messages of `ACCEPT_LOCAL_APPROVAL` and
+  `REJECT_LOCAL_APPROVAL`; the emails and messages of the site approval say "accepted" instead of "uploaded". Needs a
+  backend and UI with the decision
 - Texts of the Documents tab set to today's texts (ops plan P72): "Request PDF" (`REQUEST_PDF_PANEL_TITLE`, the new
   card with the PDF of the request) and "Documents" (`OTHER_DOCUMENTS_PANEL_TITLE`); needs a UI with these variables
 ### Changed

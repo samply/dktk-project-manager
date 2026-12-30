@@ -255,6 +255,12 @@
         "DEFAULT": "default-new-local-approval-final.html"
       }
     },
+    "LOCAL_APPROVAL_REJECTED": {
+      "subject": "Site Approval of <bridgehead/> for Data Request <project-code/> Rejected",
+      "files": {
+        "DEFAULT": "default-local-approval-rejected.html"
+      }
+    },
     "PROJECT_BACK_TO_REVIEW": {
       "subject": "Data Request <project-code/> Back in First Approval",
       "files": {

@@ -233,12 +233,38 @@
         }
       }
     ],
+    "ACCEPT_LOCAL_APPROVAL": [
+      {
+        "priority": 100,
+        "success-message": {
+          "en": "The site approval has been saved as accepted.",
+          "de": "Die Standortgenehmigung wurde als erteilt gespeichert."
+        },
+        "error-message": {
+          "en": "We couldn't save the decision. Please try again.",
+          "de": "Die Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+      }
+    ],
+    "REJECT_LOCAL_APPROVAL": [
+      {
+        "priority": 100,
+        "success-message": {
+          "en": "The site approval has been saved as rejected.",
+          "de": "Die Standortgenehmigung wurde als abgelehnt gespeichert."
+        },
+        "error-message": {
+          "en": "We couldn't save the decision. Please try again.",
+          "de": "Die Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+      }
+    ],
     "UPLOAD_LOCAL_APPROVAL": [
       {
         "priority": 100,
         "success-message": {
-          "en": "The site approval has been uploaded.",
-          "de": "Die Standortgenehmigung wurde hochgeladen."
+          "en": "The document of the site approval has been uploaded.",
+          "de": "Das Dokument der Standortgenehmigung wurde hochgeladen."
         },
         "error-message": {
           "en": "We couldn't upload the site approval. Please try again.",
@@ -252,8 +278,8 @@
         "project-state": "LOCAL_APPROVAL",
         "project-role": "PROJECT_MANAGER_ADMIN",
         "explanation": {
-          "en": "Start the final phase once the sites have started their site approval. Each site can export its data as soon as its site approval is uploaded.",
-          "de": "Starten Sie die finale Phase, sobald die Standorte ihre Standortgenehmigung begonnen haben. Jeder Standort kann seine Daten exportieren, sobald seine Standortgenehmigung hochgeladen ist."
+          "en": "Start the final phase once the sites have started their site approval. Each site can export its data as soon as its site approval is accepted.",
+          "de": "Starten Sie die finale Phase, sobald die Standorte ihre Standortgenehmigung begonnen haben. Jeder Standort kann seine Daten exportieren, sobald seine Standortgenehmigung erteilt ist."
         },
         "success-message": {
           "en": "The final stage has been started successfully.",
